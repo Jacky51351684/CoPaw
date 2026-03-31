@@ -497,6 +497,9 @@ def read_skill_requirements(skill_dir: Path) -> SkillRequirements:
     else:
         requires = metadata.get("requires", {})
 
+    if not isinstance(requires, dict):
+        requires = {}
+
     return SkillRequirements(
         require_bins=list(requires.get("bins", [])),
         require_envs=list(requires.get("env", [])),
